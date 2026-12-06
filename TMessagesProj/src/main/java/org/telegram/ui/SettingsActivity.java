@@ -821,6 +821,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asHeader("Fork"));
             items.add(SettingCell.Factory.of(98, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_fork, getString(R.string.ForkSettingsTitle)));
             items.add(SettingCell.Factory.of(99, IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom, R.drawable.settings_check_update, getString(R.string.ForkCheckUpdate)));
+            items.add(SettingCell.Factory.of(120, IconBackgroundColors.CYAN.top, IconBackgroundColors.CYAN.bottom, R.drawable.settings_fork, "Настройки Pulsegram"));
         }
 
         items.add(UItem.asShadow(null));
@@ -983,6 +984,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
             case 98:
                 presentFragment(new ForkSettingsActivity());
+                break;
+            case 120:
+                presentFragment(new PulsegramSettingsActivity());
                 break;
             case 99:
                 ((LaunchActivity) getParentActivity()).checkAppUpdate(true, null);
