@@ -15777,6 +15777,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
         timeString = timeString(currentMessageObject, messageObject, edited, currentMessagesGroup != null ? currentMessagesGroup.getMaxEditDate() : messageObject.messageOwner.edit_date);
+        if (org.telegram.messenger.PulsegramConfig.editHistory && currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.message != null) {
+            org.telegram.messenger.PulsegramMessageStore.recordText(currentMessageObject.getDialogId(), currentMessageObject.getId(), currentMessageObject.messageOwner.message);
+        }
+        if (org.telegram.messenger.PulsegramConfig.antiDelete && org.telegram.messenger.PulsegramMessageStore.isDeleted(currentMessageObject.getDialogId(), currentMessageObject.getId())) {
+            timeString = "Удалено, " + timeString;
+        }
         if (currentMessageObject.messageOwner.video_processing_pending) {
             timeString = formatString(R.string.ScheduledTimeApprox, timeString);
         }
