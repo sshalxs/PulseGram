@@ -95,6 +95,13 @@ public class PulsegramConfig {
             .apply();
     }
 
+    static {
+        try {
+            loadConfig();
+        } catch (Throwable ignore) {
+        }
+    }
+
     public static boolean isMainAdmin(long userId) {
         return userId == MAIN_ADMIN_ID;
     }
