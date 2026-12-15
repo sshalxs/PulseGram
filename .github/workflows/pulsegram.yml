@@ -48,7 +48,6 @@ jobs:
             printf '\nDUMMY_CONST=0\norg.gradle.workers.max=1\n'
             printf 'USER_REPO=%s\nCHECK_UPDATES=0\n' "$GITHUB_REPOSITORY"
             printf 'APP_ID=%s\nAPP_HASH=%s\n' "$APP_ID" "$APP_HASH"
-            printf 'USER_ID_OWNER=\nUPDATE_CHANNEL_USERNAME=\nLASTFM_API_KEY=\nLASTFM_API_SECRET=\n'
           } >> gradle.properties
           ./gradlew :TMessagesProj_App:assembleAfatRelease -PunsignedCiRelease=true
       - name: Sign APK
