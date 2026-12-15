@@ -287,7 +287,7 @@
     <string name="LinkReplacementReplaceWith">Reemplazar con</string>
     <string name="LinkReplacementInvalid">Expresión no válida</string>
     <string name="LinkReplacedOnPaste">Enlace reemplazado</string>
-    <string name="AppName">Fork Client</string>
+    <string name="AppName">PulseGram</string>
     <string name="AppNameBeta">Fork Client</string>
     <string name="LanguageName">Español</string>
     <string name="English">Inglés</string>

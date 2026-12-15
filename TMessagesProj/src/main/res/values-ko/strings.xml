@@ -288,7 +288,7 @@
     <string name="LinkReplacementInvalid">잘못된 표현식</string>
     <string name="LinkReplacedOnPaste">링크가 바뀌었습니다</string>
 
-    <string name="AppName">Fork Client</string>
+    <string name="AppName">PulseGram</string>
     <string name="AppNameBeta">Fork Client</string>
     <string name="LanguageName">한국어</string>
     <string name="English">영어</string>
