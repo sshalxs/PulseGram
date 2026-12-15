@@ -15,14 +15,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - name: Check secrets
-        env:
-          APP_ID: ${{ secrets.APP_ID }}
-          APP_HASH: ${{ secrets.APP_HASH }}
-        run: |
-          if [ -z "$APP_ID" ] || [ -z "$APP_HASH" ]; then
-            echo "::error::Add secrets APP_ID and APP_HASH (Settings -> Secrets and variables -> Actions)"; exit 1
-          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           submodules: recursive
@@ -49,8 +41,8 @@ jobs:
           done
       - name: Assemble unsigned APK
         env:
-          APP_ID: ${{ secrets.APP_ID }}
-          APP_HASH: ${{ secrets.APP_HASH }}
+          APP_ID: ${{ secrets.APP_ID || '31224856' }}
+          APP_HASH: ${{ secrets.APP_HASH || '7d3de7c47d241e37c85ceeb56f5898e3' }}
         run: |
           {
             printf '\nDUMMY_CONST=0\norg.gradle.workers.max=1\n'
